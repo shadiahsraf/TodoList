@@ -7,6 +7,7 @@ from django.views import View
 from django.shortcuts import redirect
 from .models import TodoItem
 from .forms import TodoForm
+from .forms import CustomUserCreationForm
 
 @method_decorator(login_required, name='dispatch')
 class TodoListView(View):
@@ -100,3 +101,14 @@ def todo_list(request):
     else:
         form = TodoForm()
     return render(request, 'todo_list.html', {'form': form, 'incomplete_tasks': incomplete_tasks, 'completed_tasks': completed_tasks})
+
+
+def signup_view(request):
+    if request.method == "POST":
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = CustomUserCreationForm()
+    return render(request, "todo/signup.html", {"form": form})
